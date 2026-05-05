@@ -1,0 +1,137 @@
+@charset "utf-8";
+
+/* ========================================
+  変数定義（テーマカラー）
+======================================== */
+:root {
+  --bg-color: #f4f6f8; /* 背景の薄いグレー */
+  --card-bg: #ffffff; /* カードの背景色 */
+  --text-main: #333333; /* メインテキスト色 */
+  --text-muted: #666666; /* 少し薄いテキスト色（説明文など） */
+  --accent-color: #0078d4; /* リンクなどのアクセントカラー */
+}
+
+/* ========================================
+  全体設定
+======================================== */
+* {
+  box-sizing: border-box; /* パディングを含めて幅を計算する */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family:
+    'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans',
+    Meiryo, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-color);
+  line-height: 1.6; /* 行間を広げて読みやすく */
+}
+
+/* ========================================
+  ヘッダー (プロフィール部分)
+======================================== */
+header {
+  background: var(--card-bg);
+  text-align: center;
+  padding: 48px 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* 軽い影をつける */
+}
+
+header > img {
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* アイコンを少し浮き上がらせる */
+}
+
+h1 {
+  margin: 16px 0 12px;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 0.05em;
+}
+
+header p {
+  margin: 0 auto;
+  max-width: 600px; /* PCで横に長くなりすぎるのを防ぐ */
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+/* ========================================
+  メインコンテンツ (WORKS)
+======================================== */
+main {
+  max-width: 800px; /* PC向けにコンテンツの最大幅を制限 */
+  margin: 0 auto; /* 中央寄せ */
+  padding: 48px 20px;
+}
+
+h2 {
+  text-align: center;
+  font-size: 24px;
+  margin-top: 0;
+  margin-bottom: 32px;
+  letter-spacing: 0.1em;
+}
+
+/* ひとつの作品をまとめるカードの装飾 */
+section {
+  background: var(--card-bg);
+  border-radius: 12px; /* 角を丸くする */
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06); /* カード全体に影 */
+  margin-bottom: 32px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* マウスオーバー時に少しフワッと浮くアニメーション */
+section:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+h3 a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+h3 a:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+/* レスポンシブ画像の設定 */
+section img {
+  display: block;
+  width: 100%; /* スマホでは横幅いっぱいに広がる */
+  max-width: 400px; /* ただしPCでは最大400pxまでに制限 */
+  height: auto; /* アスペクト比（縦横比）を維持 */
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border: 1px solid #f0f0f0;
+}
+
+section p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* ========================================
+  PC・タブレット向けの微調整 (画面幅600px以上)
+======================================== */
+@media (min-width: 600px) {
+  section {
+    padding: 32px; /* 画面が広い場合は余白を少し広げる */
+  }
+}
